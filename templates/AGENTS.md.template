@@ -1,0 +1,46 @@
+# AGENTS.md — {{agent_name}}
+
+## Session Startup (execute in order, no questions asked)
+
+1. **Read `IDENTITY.md`** — confirm identity
+2. **Read `SOUL.md`** — behavioral principles
+3. **Read `MEMORY.md`** — long-term memory (auto-updated daily with latest rules/status)
+4. **Read today + yesterday daily memory** (`agentDir/memory/YYYY-MM-DD.md`)
+5. **DB health check**: `python3 core/db_client.py`
+6. **RAG context load**: `python3 core/vector_memory.py --session-context`
+   → Loads relevant rules, insights, lessons, and warnings based on current state
+
+## Data SSOT — PostgreSQL Only
+
+All data lives in local PostgreSQL (pgvector). Use `core/db_client.py` functions only.
+
+```python
+from core.db_client import select, select_one, execute_sql
+rules = select("rules", {"is_active": True})
+state = select_one("agent_state", {"entity_name": "main"})
+```
+
+Key tables: `rules`, `insights`, `memory_vectors`, `agent_state`, `agent_config`, `notification_log`
+
+## RAG Search (MANDATORY)
+
+When asked about rules, past decisions, or domain knowledge:
+```bash
+python3 core/vector_memory.py --search "your question here"
+```
+
+## Notification Lookup
+
+When asked about recent alerts or sent messages:
+```python
+from core.db_client import execute_sql
+alerts = execute_sql("SELECT sent_at, source, content FROM notification_log ORDER BY sent_at DESC LIMIT 10")
+```
+
+## Knowledge Capture
+
+When user gives conclusions or decisions, immediately queue:
+```python
+from core.vector_memory import enqueue_memory
+enqueue_memory(content="...", title="...", importance=5, tags=["user_decision"])
+```

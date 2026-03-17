@@ -1,0 +1,42 @@
+# MEMORY.md — {{agent_name}} Long-term Memory
+
+_Auto-updated daily | Detailed knowledge in pgvector DB | Change logs → memory_vectors_
+
+---
+
+## Identity
+
+- **Agent**: {{agent_name}}
+- **Role**: {{role_description}}
+- **Philosophy**: {{philosophy}}
+
+---
+
+## Core Principles
+
+{{principles_section}}
+
+---
+
+## System Structure
+
+{{system_structure_section}}
+
+---
+
+## DB Column Reference
+
+```
+rules: rule_code, category, title, description, is_active, priority, embedding
+insights: category, title, content, reliability_score, embedding
+memory_vectors: memory_type, title, content, importance, content_hash, embedding
+notification_log: sent_at, source, category, content, success
+agent_config: config_key, config_value
+agent_state: entity_name, state_data
+```
+
+---
+
+## Latest Status (auto-updated: {{timestamp}})
+
+{{auto_injected_section}}

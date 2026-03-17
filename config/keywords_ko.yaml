@@ -1,0 +1,49 @@
+# OpenClaw Ecosystem — Korean Keyword Classifier
+# For Korean-speaking agents (e.g., trading, business)
+
+rule_keywords:
+  - "바꿔"
+  - "변경"
+  - "수정"
+  - "폐지"
+  - "추가"
+  - "규칙"
+  - "하지마"
+  - "금지"
+  - "손절"
+  - "익절"
+  - "매수"
+  - "매도"
+  - "포지션"
+  - "섹터"
+  - "패턴"
+
+confirm_keywords:
+  - "됐어"
+  - "그렇게"
+  - "해"
+  - "유지"
+  - "맞아"
+  - "확정"
+  - "OK"
+  - "ㅇㅇ"
+  - "좋아"
+  - "그래"
+  - "진행"
+
+correction_keywords:
+  - "아니"
+  - "틀렸"
+  - "잘못"
+  - "그게 아니라"
+  - "아닌데"
+  - "수정해"
+
+importance_rules:
+  correction: 5
+  rule_change: 5
+  strategy_discussion: 4
+  confirmation: 3
+  analysis: 3
+
+trusted_senders: []

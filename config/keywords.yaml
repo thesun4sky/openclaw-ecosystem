@@ -1,0 +1,47 @@
+# OpenClaw Ecosystem — Keyword Classifier Configuration
+# Customize these for your agent's domain
+
+rule_keywords:
+  - "change"
+  - "modify"
+  - "update"
+  - "add"
+  - "remove"
+  - "disable"
+  - "enable"
+  - "rule"
+  - "policy"
+  - "threshold"
+
+confirm_keywords:
+  - "ok"
+  - "confirmed"
+  - "approved"
+  - "yes"
+  - "do it"
+  - "proceed"
+  - "agreed"
+  - "lgtm"
+
+correction_keywords:
+  - "no"
+  - "wrong"
+  - "incorrect"
+  - "revert"
+  - "fix"
+  - "that's not right"
+
+# Importance scoring (1-5 scale)
+importance_rules:
+  correction: 5
+  rule_change: 5
+  strategy_discussion: 4
+  confirmation: 3
+  analysis: 3
+
+# Trusted sender IDs (platform-specific, e.g. Telegram user IDs)
+# Leave empty to accept all senders
+trusted_senders: []
+
+# Session file discovery pattern
+session_key_pattern: "agent:*:telegram:group:*"
